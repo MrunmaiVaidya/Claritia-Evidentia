@@ -7,7 +7,10 @@ window.siteTranslations = {
             "status.sending": "Sending your enquiry…",
             "status.failed": "Your enquiry could not be sent. Please try again later.",
             "status.sent": "Thank you. Your enquiry has been sent successfully.",
-            "status.networkError": "A network error prevented your enquiry from being sent. Please try again when your connection is available."
+            "status.networkError": "A network error prevented your enquiry from being sent. Please try again when your connection is available.",
+            "status.alreadySubmitted": "An enquiry has already been submitted from this browser. For urgent matters, call {phone}.",
+            "status.unconfirmed": "We could not confirm whether your enquiry was delivered. To avoid a duplicate, please do not resubmit. For urgent matters, call {phone}.",
+            "status.storageUnavailable": "We could not check or save your enquiry status in this browser. For urgent matters, call {phone}."
         },
         mr: {
             "navigation.main": "मुख्य नेव्हिगेशन",
@@ -285,7 +288,10 @@ window.siteTranslations = {
             "status.sending": "आपली चौकशी पाठवत आहोत…",
             "status.failed": "चौकशी पाठवता आली नाही. कृपया नंतर पुन्हा प्रयत्न करा.",
             "status.sent": "धन्यवाद. आपली चौकशी यशस्वीपणे पाठवली आहे.",
-            "status.networkError": "नेटवर्कमुळे चौकशी पाठवता आली नाही. कनेक्शन उपलब्ध झाल्यावर पुन्हा प्रयत्न करा."
+            "status.networkError": "नेटवर्कमुळे चौकशी पाठवता आली नाही. कनेक्शन उपलब्ध झाल्यावर पुन्हा प्रयत्न करा.",
+            "status.alreadySubmitted": "या ब्राउझरवरून चौकशी आधीच पाठवली आहे. तातडीच्या बाबींसाठी {phone} वर संपर्क साधा.",
+            "status.unconfirmed": "आपली चौकशी पोहोचली आहे की नाही याची पुष्टी करू शकलो नाही. दुबार चौकशी टाळण्यासाठी कृपया पुन्हा पाठवू नका. तातडीच्या बाबींसाठी {phone} वर संपर्क साधा.",
+            "status.storageUnavailable": "या ब्राउझरमध्ये चौकशीची स्थिती तपासता किंवा जतन करता आली नाही. तातडीच्या बाबींसाठी {phone} वर संपर्क साधा."
         },
         hi: {
             "navigation.main": "मुख्य नेविगेशन",
@@ -562,7 +568,10 @@ window.siteTranslations = {
             "status.sending": "आपकी पूछताछ भेजी जा रही है…",
             "status.failed": "आपकी पूछताछ नहीं भेजी जा सकी। कृपया बाद में फिर प्रयास करें।",
             "status.sent": "धन्यवाद। आपकी पूछताछ सफलतापूर्वक भेज दी गई है।",
-            "status.networkError": "नेटवर्क समस्या के कारण पूछताछ नहीं भेजी जा सकी। कनेक्शन उपलब्ध होने पर फिर प्रयास करें।"
+            "status.networkError": "नेटवर्क समस्या के कारण पूछताछ नहीं भेजी जा सकी। कनेक्शन उपलब्ध होने पर फिर प्रयास करें।",
+            "status.alreadySubmitted": "इस ब्राउज़र से पूछताछ पहले ही भेजी जा चुकी है। तत्काल मामलों में {phone} पर कॉल करें।",
+            "status.unconfirmed": "हम पुष्टि नहीं कर सके कि आपकी पूछताछ पहुँचाई गई या नहीं। दोबारा भेजने से बचने के लिए कृपया फिर से सबमिट न करें। तत्काल मामलों में {phone} पर कॉल करें।",
+            "status.storageUnavailable": "इस ब्राउज़र में पूछताछ की स्थिति जाँची या सहेजी नहीं जा सकी। तत्काल मामलों में {phone} पर कॉल करें।"
         }
     },
     caseIntros: {

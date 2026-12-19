@@ -421,6 +421,30 @@
     const formatField = document.getElementById("format-field");
     const status = document.getElementById("enquiry-status");
     const connectionNote = document.getElementById("enquiry-connection-note");
+    const submissionStorageKey = "claritia-enquiry-submission-status";
+    const submitButton = form && form.querySelector('button[type="submit"]');
+    let submissionLocked = false;
+    let lockMessageKey = "status.alreadySubmitted";
+
+    const showPhoneStatus = (messageKey) => {
+        const message = getMessage(messageKey);
+        const phoneToken = "{phone}";
+        const phoneIndex = message.indexOf(phoneToken);
+        if (phoneIndex === -1) throw new Error("Missing phone placeholder for " + messageKey + ".");
+
+        const phoneLink = document.createElement("a");
+        phoneLink.href = "tel:+918010990254";
+        phoneLink.textContent = "8010990254";
+        status.replaceChildren(
+            document.createTextNode(message.slice(0, phoneIndex)),
+            phoneLink,
+            document.createTextNode(message.slice(phoneIndex + phoneToken.length))
+        );
+        status.dataset.state = "error";
+        submissionLocked = true;
+        lockMessageKey = messageKey;
+        if (submitButton) submitButton.disabled = true;
+    };
 
     const updateFormatField = () => {
         if (!serviceSelect || !formatSelect || !formatField) return;
@@ -431,7 +455,10 @@
     };
 
     const contactUrl = (trigger) => {
-        const contactPath = window.location.protocol === "file:" ? "../contact/index.html" : "../contact/";
+        const isRootPage = Boolean(document.querySelector('[data-route="home"][aria-current="page"]'));
+        const contactPath = window.location.protocol === "file:"
+            ? (isRootPage ? "contact/index.html" : "../contact/index.html")
+            : (isRootPage ? "contact/" : "../contact/");
         const url = new URL(contactPath, window.location.href);
         const service = trigger.dataset.enquiryService || "";
         const format = trigger.dataset.enquiryFormat || "";
@@ -518,8 +545,23 @@
     serviceSelect.addEventListener("change", updateFormatField);
     connectionNote.hidden = Boolean(form.dataset.endpoint.trim());
 
+    try {
+        const savedStatus = window.localStorage.getItem(submissionStorageKey);
+        if (savedStatus) {
+            showPhoneStatus(savedStatus === "submitted" ? "status.alreadySubmitted" : "status.unconfirmed");
+        }
+    } catch (error) {
+        showPhoneStatus("status.storageUnavailable");
+        console.error("Enquiry submission status could not be checked:", error);
+    }
+
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
+        if (submissionLocked) {
+            showPhoneStatus(lockMessageKey);
+            return;
+        }
+
         status.dataset.state = "error";
         const endpoint = form.dataset.endpoint.trim();
         if (!/^https:\/\/[^ ]+$/i.test(endpoint)) {
@@ -527,12 +569,33 @@
             return;
         }
 
+        try {
+            const savedStatus = window.localStorage.getItem(submissionStorageKey);
+            if (savedStatus) {
+                showPhoneStatus(savedStatus === "submitted" ? "status.alreadySubmitted" : "status.unconfirmed");
+                return;
+            }
+            window.localStorage.setItem(submissionStorageKey, "pending");
+        } catch (error) {
+            showPhoneStatus("status.storageUnavailable");
+            console.error("Enquiry submission status could not be saved:", error);
+            return;
+        }
+
+        submissionLocked = true;
+        if (submitButton) submitButton.disabled = true;
         status.textContent = formatMessage("status.sending");
         try {
             const response = await fetch(endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
             if (!response.ok) {
-                status.textContent = formatMessage("status.failed");
+                showPhoneStatus("status.unconfirmed");
+                console.error("Enquiry submission was not accepted:", response.status);
                 return;
+            }
+            try {
+                window.localStorage.setItem(submissionStorageKey, "submitted");
+            } catch (error) {
+                console.error("Successful enquiry status could not be updated:", error);
             }
             const preferredLanguage = preferredLanguageSelect ? preferredLanguageSelect.value : "";
             form.reset();
@@ -541,8 +604,7 @@
             status.dataset.state = "success";
             status.textContent = formatMessage("status.sent");
         } catch (error) {
-            status.dataset.state = "error";
-            status.textContent = formatMessage("status.networkError");
+            showPhoneStatus("status.unconfirmed");
             console.error("Enquiry submission failed:", error);
         }
     });
